@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rekod PAJSK — Tahun 6 Siddiq</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy-deep:#132C46;
+    --navy:#1F4E78;
+    --navy-soft:#2E6291;
+    --gold:#B8892B;
+    --gold-soft:#E8D5A8;
+    --paper:#F6F3EC;
+    --paper-card:#FFFFFF;
+    --ink:#1B2430;
+    --ink-muted:#5B6472;
+    --line:#DDD6C6;
+    --ok:#2F7A4F;
+    --ok-bg:#E6F2EA;
+    --pending-bg:#FBF0DE;
+    --pending-ink:#8A5A12;
+    --radius:14px;
+    --shadow: 0 1px 2px rgba(19,44,70,0.06), 0 8px 24px -12px rgba(19,44,70,0.18);
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:
+      radial-gradient(1100px 500px at 15% -10%, #EFE7D2 0%, transparent 60%),
+      var(--paper);
+    color:var(--ink);
+    font-family:'Source Sans 3', sans-serif;
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:760px; margin:0 auto; padding:20px 16px 90px;}
+
+  /* ---------- Header (passport-style masthead) ---------- */
+  .masthead{
+    background: linear-gradient(160deg, var(--navy-deep), var(--navy) 70%);
+    border-radius:18px;
+    padding:26px 22px 22px;
+    color:#fff;
+    position:relative;
+    overflow:hidden;
+    box-shadow: var(--shadow);
+  }
+  .masthead::before{
+    content:"";
+    position:absolute; inset:0;
+    background-image: repeating-linear-gradient(115deg, rgba(255,255,255,0.045) 0 2px, transparent 2px 26px);
+    pointer-events:none;
+  }
+  .eyebrow{
+    font-size:11.5px; letter-spacing:.14em; text-transform:uppercase;
+    color:var(--gold-soft); font-weight:600; opacity:.95;
+  }
+  .masthead h1{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:26px;
+    margin:6px 0 4px;
+    letter-spacing:.01em;
+  }
+  .masthead p{
+    margin:0; font-size:13.5px; color:#CBD9E6; max-width:46ch; line-height:1.5;
+  }
+  .stamp{
+    position:absolute; right:18px; top:18px;
+    width:64px; height:64px;
+    border:2px solid rgba(232,213,168,0.55);
+    border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Fraunces', serif; font-size:10px; letter-spacing:.06em;
+    color:var(--gold-soft); text-align:center; line-height:1.15;
+    transform:rotate(8deg);
+    opacity:.85;
+  }
+
+  /* ---------- Progress strip ---------- */
+  .progress-row{
+    display:flex; align-items:center; gap:10px;
+    margin-top:16px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.14);
+    border-radius:10px;
+    padding:10px 14px;
+  }
+  .progress-track{flex:1; height:6px; border-radius:99px; background:rgba(255,255,255,0.18); overflow:hidden;}
+  .progress-fill{height:100%; background: linear-gradient(90deg, var(--gold-soft), var(--gold)); border-radius:99px; transition:width .4s ease;}
+  .progress-label{font-size:12px; color:#E3EAF1; white-space:nowrap;}
+
+  /* ---------- Search ---------- */
+  .search-box{
+    margin-top:16px;
+    display:flex; align-items:center; gap:10px;
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:10px 14px;
+    box-shadow: var(--shadow);
+  }
+  .search-box svg{flex:none; color:var(--ink-muted);}
+  .search-box input{
+    border:none; outline:none; flex:1; font-size:15px; font-family:inherit; color:var(--ink); background:transparent;
+  }
+  .search-box input::placeholder{color:#9AA3AF;}
+
+  /* ---------- Name list ---------- */
+  .list{margin-top:14px; display:flex; flex-direction:column; gap:8px;}
+  .name-btn{
+    display:flex; align-items:center; gap:12px;
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:13px 14px;
+    cursor:pointer;
+    text-align:left;
+    font-family:inherit;
+    box-shadow: 0 1px 1px rgba(19,44,70,0.03);
+    transition: border-color .15s ease, transform .1s ease;
+  }
+  .name-btn:hover{border-color:var(--navy-soft); transform:translateY(-1px);}
+  .name-btn:active{transform:translateY(0);}
+  .avatar{
+    flex:none; width:36px; height:36px; border-radius:50%;
+    background:var(--navy); color:#fff; font-family:'Fraunces',serif; font-weight:600; font-size:14px;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .name-meta{flex:1; min-width:0;}
+  .name-meta .n{font-weight:600; font-size:14.5px; color:var(--ink); overflow:hidden; text-overflow:ellipsis; white-space:nowrap;}
+  .name-meta .k{font-size:12px; color:var(--ink-muted); margin-top:1px;}
+  .badge{
+    flex:none; font-size:11px; font-weight:600; padding:4px 9px; border-radius:99px;
+    white-space:nowrap;
+  }
+  .badge.done{background:var(--ok-bg); color:var(--ok);}
+  .badge.pending{background:var(--pending-bg); color:var(--pending-ink);}
+  .badge.empty{background:#FBE4E1; color:#B23B2E;}
+  .name-meta .n.empty-name{color:#B23B2E;}
+  .chev{flex:none; color:#B7BEC7;}
+
+  .empty-search{padding:30px 10px; text-align:center; color:var(--ink-muted); font-size:14px;}
+
+  /* ---------- Form view ---------- */
+  .hidden{display:none !important;}
+  .topbar{
+    display:flex; align-items:center; gap:10px; margin-bottom:14px;
+  }
+  .back-btn{
+    display:flex; align-items:center; gap:6px;
+    background:var(--paper-card); border:1px solid var(--line); border-radius:10px;
+    padding:8px 12px; font-size:13.5px; font-weight:600; color:var(--navy);
+    cursor:pointer; font-family:inherit;
+  }
+  .back-btn:hover{border-color:var(--navy-soft);}
+
+  .student-card{
+    background: linear-gradient(160deg, var(--navy-deep), var(--navy) 75%);
+    border-radius:16px;
+    padding:20px 20px 18px;
+    color:#fff;
+    box-shadow: var(--shadow);
+  }
+  .student-card .label{font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--gold-soft); font-weight:600;}
+  .student-card h2{font-family:'Fraunces',serif; font-weight:600; font-size:21px; margin:6px 0 2px; line-height:1.25;}
+  .student-card .sub{font-size:13px; color:#CBD9E6;}
+
+  .section{
+    margin-top:16px;
+    background:var(--paper-card);
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow: 0 1px 1px rgba(19,44,70,0.03);
+  }
+  .section-head{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 16px; cursor:pointer; user-select:none;
+  }
+  .section-head .st{display:flex; align-items:center; gap:10px;}
+  .section-tag{
+    font-family:'Fraunces',serif; font-weight:600; font-size:13px;
+    width:26px; height:26px; border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    background:var(--navy); color:#fff; flex:none;
+  }
+  .section-head h3{margin:0; font-size:14.5px; letter-spacing:.02em; color:var(--ink);}
+  .section-head .arrow{transition:transform .2s ease; color:var(--ink-muted);}
+  .section.open .arrow{transform:rotate(180deg);}
+  .section-body{
+    padding:2px 16px 16px;
+    display:grid; gap:12px;
+    border-top:1px solid var(--line);
+    padding-top:14px;
+  }
+  .section-body.collapsed{display:none;}
+
+  .field{display:flex; flex-direction:column; gap:5px;}
+  .field label{font-size:12.5px; font-weight:600; color:var(--ink-muted);}
+  .field input[type=text], .field select, .field textarea{
+    font-family:inherit; font-size:14.5px; color:var(--ink);
+    border:1px solid var(--line); border-radius:9px; padding:9px 11px;
+    background:#FCFBF8;
+    outline:none;
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    border-color:var(--navy-soft); background:#fff;
+  }
+  .field textarea{resize:vertical; min-height:70px; line-height:1.5;}
+  .hint{font-size:11.5px; color:#98A0AA;}
+
+  .save-bar{
+    position:sticky; bottom:14px; margin-top:20px;
+    display:flex; gap:10px; align-items:center;
+  }
+  .save-btn{
+    flex:1; background:var(--navy); color:#fff; border:none; border-radius:12px;
+    padding:14px 16px; font-size:15px; font-weight:700; font-family:inherit;
+    cursor:pointer; box-shadow: var(--shadow);
+    display:flex; align-items:center; justify-content:center; gap:8px;
+  }
+  .save-btn:hover{background:var(--navy-soft);}
+  .save-btn:disabled{opacity:.6; cursor:default;}
+  .save-status{
+    font-size:12.5px; color:var(--ink-muted); text-align:center; margin-top:8px;
+  }
+  .save-status.ok{color:var(--ok); font-weight:600;}
+
+  .toast{
+    position:fixed; left:50%; bottom:26px; transform:translate(-50%, 20px);
+    background:var(--navy-deep); color:#fff; padding:12px 18px; border-radius:11px;
+    font-size:13.5px; font-weight:600; box-shadow: 0 10px 30px rgba(19,44,70,0.35);
+    opacity:0; pointer-events:none; transition:all .28s ease;
+    display:flex; align-items:center; gap:8px; z-index:50;
+  }
+  .toast.show{opacity:1; transform:translate(-50%, 0);}
+
+  footer.note{
+    text-align:center; margin-top:22px; font-size:11.5px; color:#9AA3AF; line-height:1.6;
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ===== LIST VIEW ===== -->
+  <div id="listView">
+    <div class="masthead">
+      <div class="stamp">SK MEGAT<br>DEWA</div>
+      <div class="eyebrow">Rekod PAJSK Kendiri</div>
+      <h1>Tahun 6 Siddiq</h1>
+      <p>Tekan nama anda untuk mengemas kini maklumat kokurikulum, sukan, badan beruniform dan pencapaian anda sendiri.</p>
+      <div class="progress-row">
+        <div class="progress-track"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-label" id="progressLabel">0 / 28 murid</div>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+      <input id="searchInput" type="text" placeholder="Cari nama anda…" autocomplete="off">
+    </div>
+
+    <div class="list" id="nameList"></div>
+    <div class="empty-search hidden" id="emptySearch">Tiada nama sepadan. Cuba ejaan lain.</div>
+
+    <footer class="note">Data disimpan terus dalam sistem ini dan boleh dilihat oleh guru panitia.</footer>
+  </div>
+
+  <!-- ===== FORM VIEW ===== -->
+  <div class="hidden" id="formView">
+    <div class="topbar">
+      <button class="back-btn" id="backBtn">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
+        Senarai Murid
+      </button>
+    </div>
+
+    <div class="student-card">
+      <div class="label">Borang Kemas Kini PAJSK</div>
+      <h2 id="studentName">—</h2>
+      <div class="sub" id="studentClass">Tahun 6 · Sesi 2026</div>
+    </div>
+
+    <form id="pajskForm"></form>
+
+    <div class="save-bar">
+      <button type="button" class="save-btn" id="saveBtn">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Simpan Maklumat Saya
+      </button>
+    </div>
+    <div class="save-status" id="saveStatus"></div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const SEED = [{"nama": "AINNUR NADIYYA BINTI NAJMUDDIN", "kelas": "6 Siddiq", "A_kelab": "Kelab Seni Visual (SR)", "A_jawatan": "Setiausaha", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "Peringkat sekolah", "B_badan": "Pergerakan puteri Islam Malaysia ( PPIM )", "B_jawatan": "Pengerusi", "B_peringkat": "Zon/Daerah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "Peringkat zon/daerah", "B_khidmat": "", "C_sukan": "Olahraga (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Keempat", "C_peringkat_pencapaian": "Peringkat sekolah", "C_khidmat": "Membantu menjayakan aktiviti pasukan/persembahan sorak/penyokong", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "ALISYA NUR UMAIRAH BINTI MOHAMAD NASIR", "kelas": "6 Siddiq", "A_kelab": "Kelab Pencegahan Jenayah (SR)", "A_jawatan": "Setiausaha", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "PBSM", "B_jawatan": "Pengerusi", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Ketiga", "C_peringkat_pencapaian": "peringkat daerah", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "Tiada penglibatan", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": "karnival kokurikulum peringkat negeri Kedah \nkejohanan merentas desa peringkat daerah \npertandingan global ai innotech gott\nstem Carnival 2024\nhari muzium antarabangsa 2025 Kedah\nkejohanan bola baling peringkat daerah 2025 tempat ke 3\nacara tilawah alquran Kafa peringkat kawasan kodiang 2025\nkejohanan olahraga pelapis zon utara 2025\nperkhemahan perpaduan generasi madani peringkat negeri Kedah 2025\npertandingan mewarna peringkat daerah kubang Pasu tahun 2023 tempat ke 9"}, {"nama": "ANNUR SOFIA BINTI AHMAD NAJIB", "kelas": "6 Siddiq", "A_kelab": "Kelab Komputer/ICT (SR)", "A_jawatan": "Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "BULAN SABIT MERAH MALAYSIA", "B_jawatan": "Naib Pengerusi", "B_peringkat": "Zon/Daerah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "Peringkat daerah", "C_khidmat": "Peserta perkhemahan/program/pertandingan", "D_aktiviti": "Ketua pengawas pusat sumber sekolah", "D_jawatan": "Naib Pengerusi", "D_peringkat": "Zon/Daerah", "D_pencapaian": "", "D_peringkat_pencapaian": "Wartawan cilik peringkat daerah", "D_khidmat": "", "tambahan": "PERTANDINGAN KITAR SEMULA PERINGKAT NEGERI DI SK BAKAR ARANG SUNGAI PETANI SEMPENA HARI KOKURIKULUM PERINGKAT NEGERI"}, {"nama": "AUNI SOFEA BINTI ZAKARIA", "kelas": "6 Siddiq", "A_kelab": "Kelab Pencegahan Jenayah (SR)", "A_jawatan": "Ahli Biasa", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Tiada penglibatan", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "KHAIRUL FAHMI BIN MD ZAHIR", "kelas": "6 Siddiq", "A_kelab": "Kelab Komputer/ICT (SR)", "A_jawatan": "Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "SEKOLAH", "B_badan": "BULAN SABIT MERAH", "B_jawatan": "AJK", "B_peringkat": "Sekolah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Sepak (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "KU MUHAMMAD ARQISH NAUFAL BIN KU ABD GHANI", "kelas": "6 SIDDIQ", "A_kelab": "", "A_jawatan": "", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MOHAMAD DZULKIFLI BIN MOHAMAD DZAHIR", "kelas": "6 SIDDIQ", "A_kelab": "", "A_jawatan": "", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMAD FIRAS HAFIY BIN ZAMRI", "kelas": "6 Siddiq", "A_kelab": "Kelab Sains, Teknologi, Kejuruteraan dan Matematik (STEM)/Solar (SR)", "A_jawatan": "Ahli Biasa", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "BULAN SABIT MERAH", "B_jawatan": "Ahli Biasa", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Sepak (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "Peserta perkhemahan/program/pertandingan, Membantu menjayakan aktiviti pasukan/persembahan sorak/penyokong", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMAD MUHAIMIN BIN MUHAMAD FAZIL", "kelas": "6 Siddiq", "A_kelab": "Kelab Rukun Negara (SR)", "A_jawatan": "Ketua/Penolong Ketua", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "TKRS", "B_jawatan": "Setiausaha", "B_peringkat": "Sekolah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Sepak (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Keempat", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMAD SYAFIRUL MUSTAQIM BIN MUHAMAD SOBRI", "kelas": "6 Siddiq", "A_kelab": "Kelab Komputer/ICT (SR)", "A_jawatan": "Naib Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "Wakil sekolah", "B_badan": "Naim pengerusi", "B_jawatan": "Naib Pengerusi", "B_peringkat": "Zon/Daerah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "Peringkat sekolah", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Johan", "C_peringkat_pencapaian": "Peringkat daerah", "C_khidmat": "Peserta perkhemahan/program/pertandingan", "D_aktiviti": "", "D_jawatan": "Setiausaha", "D_peringkat": "Tiada penglibatan", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "Membantu menjayakan aktiviti pasukan/persembahan sorak/penyokong", "tambahan": ""}, {"nama": "MUHAMMAD AIDIL HANAPI BIN ZULKIPLI", "kelas": "6 Siddiq", "A_kelab": "", "A_jawatan": "Ahli Biasa", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "Kadet Remaja sekolah", "B_jawatan": "Ahli Biasa", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Sepak (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "Peserta perkhemahan/program/pertandingan, Membantu menjayakan aktiviti pasukan/persembahan sorak/penyokong", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Tiada penglibatan", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "Peserta perkhemahan/program/pertandingan", "tambahan": ""}, {"nama": "MUHAMMAD AMSYAR WAJDI BIN MOHD ZULMAJDI", "kelas": "6 Siddiq", "A_kelab": "Kelab Rukun Negara (SR)", "A_jawatan": "Bendahari", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "Ahli Biasa", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Olahraga (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Tiada penglibatan", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMMAD AYYASH HAAZIMY BIN HASMADI", "kelas": "6 Siddiq", "A_kelab": "Kelab Seni Visual (SR)", "A_jawatan": "Naib Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "TKRS", "B_jawatan": "Naib Pengerusi", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Lontar peluru", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Johan", "C_peringkat_pencapaian": "Peringkat daerah", "C_khidmat": "Peserta perkhemahan/program/pertandingan", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMMAD HABIBULLAH BIN ABU HASSAN", "kelas": "6 Siddiq", "A_kelab": "Kelab Pencegahan Jenayah (SR)", "A_jawatan": "AJK", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "Setiausaha", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Sepak (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "Membantu menjayakan aktiviti pasukan/persembahan sorak/penyokong", "D_aktiviti": "Robot Ai", "D_jawatan": "", "D_peringkat": "Sekolah", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": "Briskwalk"}, {"nama": "MUHAMMAD LUTHFI FITRI BIN NORHASMADI", "kelas": "6 Siddiq", "A_kelab": "Kelab Komputer/ICT (SR)", "A_jawatan": "Ahli Biasa", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "Tkrs", "B_jawatan": "Ahli Biasa", "B_peringkat": "Sekolah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Sekolah", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMMAD NUR AQASHAH BIN ABDULLAH", "kelas": "6 SIDDIQ", "A_kelab": "", "A_jawatan": "", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "MUHAMMAD SAFUAN AMMAR", "kelas": "6 Siddiq", "A_kelab": "Kelab Seni Visual (SR)", "A_jawatan": "Naib Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "Pengerusi", "B_peringkat": "Sekolah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Sepak (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Kelima", "C_peringkat_pencapaian": "DARERAH", "C_khidmat": "Peserta perkhemahan/program/pertandingan", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Sekolah", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NUR ALEESYA FARHANA BINTI FAISOL", "kelas": "6 Siddiq", "A_kelab": "Kelab Komputer/ICT (SR)", "A_jawatan": "AJK", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "Puteri Islam", "B_jawatan": "AJK", "B_peringkat": "Sekolah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Ketiga", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NUR AMMARA AMMANI BINTI MARWAN", "kelas": "6 Siddiq", "A_kelab": "Kelab Seni Visual (SR)", "A_jawatan": "Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "Setiausaha", "B_peringkat": "Sekolah", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Olahraga (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NUR HUMAIRA SAFIYA BINTI MOHD SHAFFER", "kelas": "6 Siddiq", "A_kelab": "Kelab Rukun Negara (SR)", "A_jawatan": "Ahli Biasa", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "Ahli Biasa", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Tiada penglibatan", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NUR ILIYANA FATIHAH BINTI ZAMRI", "kelas": "6 Siddiq", "A_kelab": "Kelab Rukun Negara (SR)", "A_jawatan": "Bendahari", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "AJK", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Olahraga (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "Ahli Biasa", "D_peringkat": "Sekolah", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NUR SHAFIA BINTI SHAHARUDIN", "kelas": "6 Siddiq", "A_kelab": "Kelab Seni Visual (SR)", "A_jawatan": "Ahli Biasa", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "BULAN SABIT MERAH MALAYSIA", "B_jawatan": "Ahli Biasa", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Tiada pencapaian", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NUR SYAZWANIE BINTI ROSLI", "kelas": "6 Siddiq", "A_kelab": "Kelab Seni Visual (SR)", "A_jawatan": "Naib Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "PUTERI ISLAM", "B_jawatan": "Naib Pengerusi", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Ketiga", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NURAIN NAJWATUL JANNAH BINTI AZMIZAN", "kelas": "6 SIDDIQ", "A_kelab": "", "A_jawatan": "", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "NURUL JANNAH AFINA BINTI NORDIN", "kelas": "6 Siddiq", "A_kelab": "Kelab Pencegahan Jenayah (SR)", "A_jawatan": "Bendahari", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "Puteri islam", "B_jawatan": "Setiausaha", "B_peringkat": "Sekolah", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Olahraga (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Ketiga", "C_peringkat_pencapaian": "bola baling", "C_khidmat": "Peserta perkhemahan/program/pertandingan, Membantu menjayakan aktiviti pasukan/persembahan sorak/penyokong", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": "bola baling peringkat daerah (gangsa)\nlompat jauh peringkat sekolah (gangsa)\n100 meter (gangsa(\n4×100 (perak)\n4×200(gangsa)\n4×100 tahun 6 (gangsa)"}, {"nama": "PUTERI ZAARA TIHANNY BINTI MOHAMMAD REDZUAN", "kelas": "6 Siddiq", "A_kelab": "Kelab Pencegahan Jenayah (SR)", "A_jawatan": "Naib Pengerusi", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "BBSM", "B_jawatan": "Naib Pengerusi", "B_peringkat": "Sekolah", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "Bola Baling (SR)", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "Ketiga", "C_peringkat_pencapaian": "", "C_khidmat": "Peserta perkhemahan/program/pertandingan", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "SITI ASIAH BINTI FOUZI", "kelas": "6 SIDDIQ", "A_kelab": "", "A_jawatan": "", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "", "B_jawatan": "", "B_peringkat": "", "B_pencapaian": "", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}, {"nama": "SITI KHODIJAH BINTI MOHD FAISAL", "kelas": "6 Siddiq", "A_kelab": "Kelab Komputer/ICT (SR)", "A_jawatan": "", "A_peringkat": "", "A_pencapaian": "", "A_peringkat_pencapaian": "", "B_badan": "Puteri islam", "B_jawatan": "Bendahari", "B_peringkat": "Tiada penglibatan", "B_pencapaian": "Tiada pencapaian", "B_peringkat_pencapaian": "", "B_khidmat": "", "C_sukan": "", "C_jawatan": "", "C_peringkat": "", "C_pencapaian": "", "C_peringkat_pencapaian": "", "C_khidmat": "", "D_aktiviti": "", "D_jawatan": "", "D_peringkat": "", "D_pencapaian": "", "D_peringkat_pencapaian": "", "D_khidmat": "", "tambahan": ""}];
+
+const PERINGKAT_OPTS = ["", "Tiada penglibatan", "Sekolah", "Zon/Daerah", "Negeri", "Bahagian (Sabah/Sarawak)", "Kebangsaan", "Antarabangsa"];
+const PENCAPAIAN_OPTS = ["", "Tiada pencapaian", "Johan", "Naib Johan", "Ketiga", "Keempat", "Kelima"];
+
+const FIELD_DEFS = [
+  { key:"A", title:"Bahagian A — Kelab & Persatuan", fields:[
+    {k:"A_kelab", label:"Nama Kelab / Persatuan", type:"text", ph:"cth: Kelab Komputer/ICT (SR)"},
+    {k:"A_jawatan", label:"Jawatan Disandang", type:"text", ph:"cth: AJK, Setiausaha, Ahli Biasa"},
+    {k:"A_peringkat", label:"Peringkat Penglibatan Tertinggi", type:"select", opts:PERINGKAT_OPTS},
+    {k:"A_pencapaian", label:"Pencapaian", type:"select", opts:PENCAPAIAN_OPTS},
+    {k:"A_peringkat_pencapaian", label:"Peringkat Pencapaian", type:"text", ph:"cth: Peringkat sekolah"},
+  ]},
+  { key:"B", title:"Bahagian B — Badan Beruniform", fields:[
+    {k:"B_badan", label:"Nama Badan Beruniform", type:"text", ph:"cth: Puteri Islam, TKRS, PBSM"},
+    {k:"B_jawatan", label:"Jawatan Disandang", type:"text", ph:"cth: AJK, Setiausaha"},
+    {k:"B_peringkat", label:"Peringkat Penglibatan Tertinggi", type:"select", opts:PERINGKAT_OPTS},
+    {k:"B_pencapaian", label:"Pencapaian", type:"select", opts:PENCAPAIAN_OPTS},
+    {k:"B_peringkat_pencapaian", label:"Peringkat Pencapaian", type:"text", ph:"cth: Peringkat zon/daerah"},
+    {k:"B_khidmat", label:"Khidmat Sumbangan", type:"text", ph:"cth: Peserta perkhemahan/program"},
+  ]},
+  { key:"C", title:"Bahagian C — Sukan & Permainan", fields:[
+    {k:"C_sukan", label:"Nama Sukan / Permainan", type:"text", ph:"cth: Bola Baling (SR), Olahraga (SR)"},
+    {k:"C_jawatan", label:"Jawatan Disandang", type:"text", ph:"cth: Kapten, Ahli Pasukan"},
+    {k:"C_peringkat", label:"Peringkat Penglibatan Tertinggi", type:"select", opts:PERINGKAT_OPTS},
+    {k:"C_pencapaian", label:"Pencapaian", type:"select", opts:PENCAPAIAN_OPTS},
+    {k:"C_peringkat_pencapaian", label:"Peringkat Pencapaian", type:"text", ph:"cth: Peringkat daerah"},
+    {k:"C_khidmat", label:"Khidmat Sumbangan", type:"text", ph:"cth: Membantu aktiviti sorak/penyokong"},
+  ]},
+  { key:"D", title:"Bahagian D — Ekstra Kurikulum", fields:[
+    {k:"D_aktiviti", label:"Nama Aktiviti Ekstra Kurikulum", type:"text", ph:"cth: Robotik, NILAM"},
+    {k:"D_jawatan", label:"Jawatan Disandang", type:"text", ph:"cth: Ahli Biasa"},
+    {k:"D_peringkat", label:"Peringkat Penglibatan Tertinggi", type:"select", opts:PERINGKAT_OPTS},
+    {k:"D_pencapaian", label:"Pencapaian", type:"select", opts:PENCAPAIAN_OPTS},
+    {k:"D_peringkat_pencapaian", label:"Peringkat Pencapaian", type:"text", ph:""},
+    {k:"D_khidmat", label:"Khidmat Sumbangan", type:"text", ph:""},
+  ]},
+];
+
+function slugify(name){
+  return name.trim().toUpperCase().replace(/[^A-Z0-9]+/g,'_').replace(/^_+|_+$/g,'');
+}
+function initials(name){
+  const parts = name.trim().split(/\s+/).filter(Boolean);
+  return ((parts[0]||"")[0]||"") + ((parts[1]||"")[0]||"");
+}
+
+let currentStudent = null;
+let statusCache = {}; // slug -> boolean has data
+
+function hasMeaningfulData(rec){
+  if(!rec) return false;
+  const keys = Object.keys(rec).filter(k => k!=='nama' && k!=='kelas' && k!=='_updatedAt');
+  return keys.some(k => (rec[k]||"").toString().trim().length > 0);
+}
+
+function getStatus(rec){
+  if(!hasMeaningfulData(rec)) return 'empty';
+  const kelab = (rec.A_kelab||"").trim();
+  const badan = (rec.B_badan||"").trim();
+  if(!kelab || !badan) return 'incomplete';
+  return 'complete';
+}
+
+async function loadRecord(nama){
+  const slug = slugify(nama);
+  try{
+    const res = await window.storage.get('pajsk:'+slug, true);
+    if(res && res.value) return JSON.parse(res.value);
+  }catch(e){ /* not found */ }
+  const seed = SEED.find(s => s.nama === nama);
+  return seed ? {...seed} : {nama, kelas:"6 SIDDIQ"};
+}
+
+async function saveRecord(nama, rec){
+  const slug = slugify(nama);
+  rec._updatedAt = new Date().toISOString();
+  await window.storage.set('pajsk:'+slug, JSON.stringify(rec), true);
+  statusCache[slug] = getStatus(rec);
+}
+
+async function refreshAllStatuses(){
+  await Promise.all(SEED.map(async s => {
+    const slug = slugify(s.nama);
+    try{
+      const res = await window.storage.get('pajsk:'+slug, true);
+      if(res && res.value){
+        statusCache[slug] = getStatus(JSON.parse(res.value));
+      } else {
+        statusCache[slug] = getStatus(SEED.find(x=>x.nama===s.nama));
+      }
+    }catch(e){
+      statusCache[slug] = getStatus(SEED.find(x=>x.nama===s.nama));
+    }
+  }));
+  renderProgress();
+}
+
+function renderProgress(){
+  const total = SEED.length;
+  const done = Object.values(statusCache).filter(v => v==='complete').length;
+  const incomplete = Object.values(statusCache).filter(v => v==='incomplete').length;
+  document.getElementById('progressFill').style.width = (done/total*100)+'%';
+  document.getElementById('progressLabel').textContent = `${done} lengkap · ${incomplete} belum lengkap · ${total} murid`;
+}
+
+function renderList(filter){
+  const listEl = document.getElementById('nameList');
+  const emptyEl = document.getElementById('emptySearch');
+  const q = (filter||"").trim().toUpperCase();
+  const names = SEED.map(s=>s.nama).filter(n => !q || n.toUpperCase().includes(q));
+  listEl.innerHTML = "";
+  emptyEl.classList.toggle('hidden', names.length>0);
+  names.forEach(nama => {
+    const slug = slugify(nama);
+    const status = statusCache[slug] || 'empty';
+    const kelas = (SEED.find(s=>s.nama===nama)||{}).kelas || "6 SIDDIQ";
+    const badgeClass = status==='complete' ? 'done' : (status==='incomplete' ? 'pending' : 'empty');
+    const badgeText = status==='complete' ? 'Lengkap' : (status==='incomplete' ? 'Maklumat Belum Lengkap' : 'Belum Diisi');
+    const nameClass = status==='empty' ? 'n empty-name' : 'n';
+    const btn = document.createElement('button');
+    btn.type = "button";
+    btn.className = "name-btn";
+    btn.innerHTML = `
+      <div class="avatar">${initials(nama)}</div>
+      <div class="name-meta">
+        <div class="${nameClass}">${nama}</div>
+        <div class="k">${kelas}</div>
+      </div>
+      <div class="badge ${badgeClass}">${badgeText}</div>
+      <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
+    `;
+    btn.addEventListener('click', () => openStudent(nama));
+    listEl.appendChild(btn);
+  });
+}
+
+function buildForm(rec){
+  const form = document.getElementById('pajskForm');
+  form.innerHTML = "";
+
+  FIELD_DEFS.forEach((section, idx) => {
+    const sec = document.createElement('div');
+    sec.className = "section" + (idx===0 ? " open" : "");
+    const head = document.createElement('div');
+    head.className = "section-head";
+    head.innerHTML = `
+      <div class="st"><div class="section-tag">${section.key}</div><h3>${section.title}</h3></div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    `;
+    const body = document.createElement('div');
+    body.className = "section-body" + (idx===0 ? "" : " collapsed");
+
+    section.fields.forEach(f => {
+      const field = document.createElement('div');
+      field.className = "field";
+      const label = document.createElement('label');
+      label.textContent = f.label;
+      label.setAttribute('for', 'f_'+f.k);
+      field.appendChild(label);
+
+      let input;
+      if(f.type === "select"){
+        input = document.createElement('select');
+        input.id = 'f_'+f.k;
+        f.opts.forEach(o => {
+          const opt = document.createElement('option');
+          opt.value = o; opt.textContent = o || "— Pilih —";
+          input.appendChild(opt);
+        });
+        input.value = rec[f.k] || "";
+      } else {
+        input = document.createElement('input');
+        input.type = "text";
+        input.id = 'f_'+f.k;
+        input.placeholder = f.ph || "";
+        input.value = rec[f.k] || "";
+      }
+      field.appendChild(input);
+
+      if((f.k === 'A_kelab' || f.k === 'B_badan') && !(rec[f.k]||"").trim()){
+        const warn = document.createElement('div');
+        warn.className = "hint";
+        warn.style.color = "#B23B2E";
+        warn.style.fontWeight = "600";
+        warn.textContent = "⚠ Maklumat Belum Lengkap — sila lengkapkan medan ini";
+        field.appendChild(warn);
+      }
+
+      body.appendChild(field);
+    });
+
+    head.addEventListener('click', () => {
+      sec.classList.toggle('open');
+      body.classList.toggle('collapsed');
+    });
+
+    sec.appendChild(head);
+    sec.appendChild(body);
+    form.appendChild(sec);
+  });
+
+  // Maklumat Tambahan
+  const sec = document.createElement('div');
+  sec.className = "section";
+  sec.innerHTML = `
+    <div class="section-head">
+      <div class="st"><div class="section-tag">+</div><h3>Maklumat Tambahan</h3></div>
+      <svg class="arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="section-body collapsed">
+      <div class="field">
+        <label for="f_tambahan">Senarai Pertandingan / Pencapaian Lain</label>
+        <textarea id="f_tambahan" placeholder="Senaraikan satu pertandingan setiap baris"></textarea>
+        <div class="hint">Contoh: Kejohanan Bola Baling Peringkat Daerah 2025 — Tempat ke-3</div>
+      </div>
+    </div>
+  `;
+  sec.querySelector('.section-head').addEventListener('click', () => {
+    sec.classList.toggle('open');
+    sec.querySelector('.section-body').classList.toggle('collapsed');
+  });
+  form.appendChild(sec);
+  document.getElementById('f_tambahan').value = rec.tambahan || "";
+}
+
+function collectFormData(){
+  const rec = { nama: currentStudent.nama, kelas: currentStudent.kelas || "6 SIDDIQ" };
+  FIELD_DEFS.forEach(section => {
+    section.fields.forEach(f => {
+      const el = document.getElementById('f_'+f.k);
+      rec[f.k] = el ? el.value.trim() : "";
+    });
+  });
+  rec.tambahan = document.getElementById('f_tambahan').value.trim();
+  return rec;
+}
+
+async function openStudent(nama){
+  const seedInfo = SEED.find(s => s.nama === nama) || {nama, kelas:"6 SIDDIQ"};
+  currentStudent = { nama, kelas: seedInfo.kelas };
+  document.getElementById('studentName').textContent = nama;
+  document.getElementById('studentClass').textContent = (seedInfo.kelas||"6 SIDDIQ") + " · Sesi 2026";
+  document.getElementById('saveStatus').textContent = "";
+  document.getElementById('saveStatus').className = "save-status";
+
+  const rec = await loadRecord(nama);
+  buildForm(rec);
+
+  document.getElementById('listView').classList.add('hidden');
+  document.getElementById('formView').classList.remove('hidden');
+  window.scrollTo({top:0, behavior:'instant'});
+}
+
+function closeStudent(){
+  document.getElementById('formView').classList.add('hidden');
+  document.getElementById('listView').classList.remove('hidden');
+  renderList(document.getElementById('searchInput').value);
+}
+
+function showToast(msg){
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  clearTimeout(showToast._tm);
+  showToast._tm = setTimeout(() => t.classList.remove('show'), 2200);
+}
+
+document.getElementById('backBtn').addEventListener('click', closeStudent);
+
+document.getElementById('saveBtn').addEventListener('click', async () => {
+  const btn = document.getElementById('saveBtn');
+  const statusEl = document.getElementById('saveStatus');
+  btn.disabled = true;
+  statusEl.textContent = "Menyimpan…";
+  statusEl.className = "save-status";
+  try{
+    const rec = collectFormData();
+    await saveRecord(currentStudent.nama, rec);
+    statusEl.textContent = "Maklumat berjaya disimpan ✓";
+    statusEl.className = "save-status ok";
+    showToast("Maklumat " + currentStudent.nama.split(' ')[0] + " disimpan");
+    renderProgress();
+  }catch(e){
+    statusEl.textContent = "Gagal menyimpan. Sila cuba lagi.";
+    statusEl.className = "save-status";
+    console.error(e);
+  }finally{
+    btn.disabled = false;
+  }
+});
+
+document.getElementById('searchInput').addEventListener('input', (e) => {
+  renderList(e.target.value);
+});
+
+(async function init(){
+  renderList("");
+  await refreshAllStatuses();
+  renderList(document.getElementById('searchInput').value);
+})();
+</script>
+</body>
+</html>
